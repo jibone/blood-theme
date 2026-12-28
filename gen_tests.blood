@@ -1,0 +1,10 @@
+namespace blood_theme
+
+test "committed themes match the generator" {
+    provide { std.sys.SystemFs } {
+        for file in outputs() {
+            let committed = std.sys.Fs.read_text(file.path)?
+            assert committed == file.text
+        }
+    }
+}
