@@ -14,6 +14,9 @@ pub fn outputs() -> Vec<ThemeFile> {
         ThemeFile { path: "nvim/colors/hemo.lua", text: render(hemo()) },
         ThemeFile { path: "ghostty/blood", text: render_ghostty(blood()) },
         ThemeFile { path: "ghostty/hemo", text: render_ghostty(hemo()) },
+        ThemeFile { path: "herdr/themes/blood.json", text: render_herdr(blood()) },
+        ThemeFile { path: "herdr/themes/hemo.json", text: render_herdr(hemo()) },
+        ThemeFile { path: "herdr/bloodletter/themes/bloodletter.json", text: render_herdr_bloodletter(blood()) },
     ]
 }
 
@@ -81,6 +84,110 @@ priv fn render_ghostty(p: Palette) -> str {
         out.push("palette = ${i}=${color}")
         i = i + 1u64
     }
+    out.push("")
+    std.text.join(out, "\n")
+}
+
+priv fn json_pair(mut out: Vec<str>, name: str, value: str, last: bool) {
+    if last {
+        out.push("    \"${name}\": \"${value}\"")
+    } else {
+        out.push("    \"${name}\": \"${value}\",")
+    }
+}
+
+priv fn render_herdr(p: Palette) -> str {
+    let out: Vec<str> = []
+    out.push("{")
+    out.push("  \"background\": \"${p.background}\",")
+    out.push("  \"foreground\": \"${p.foreground}\",")
+    out.push("  \"selection\": \"${p.accent}\",")
+    out.push("  \"cursor\": \"${p.accent}\",")
+    out.push("  \"ansi\": [")
+    let i = 0u64
+    for color in p.ansi {
+        if i + 1u64 < 16u64 {
+            out.push("    \"${color}\",")
+        } else {
+            out.push("    \"${color}\"")
+        }
+        i = i + 1u64
+    }
+    out.push("  ],")
+    out.push("  \"colors\": {")
+    json_pair(mut out, "background", p.background, false)
+    json_pair(mut out, "canvas", p.accent_ink, false)
+    json_pair(mut out, "chrome", p.background_alt, false)
+    json_pair(mut out, "surface", p.background_soft, false)
+    json_pair(mut out, "popover", p.background_soft, false)
+    json_pair(mut out, "raised", p.background_soft, false)
+    json_pair(mut out, "hover", p.surface_hover, false)
+    json_pair(mut out, "selected", p.surface_selected, false)
+    json_pair(mut out, "border", p.border_soft, false)
+    json_pair(mut out, "input", p.border, false)
+    json_pair(mut out, "foreground", p.foreground, false)
+    json_pair(mut out, "muted", p.foreground_dim, false)
+    json_pair(mut out, "dim", p.foreground_faint, false)
+    json_pair(mut out, "accent", p.accent, false)
+    json_pair(mut out, "accent_foreground", p.accent_ink, false)
+    json_pair(mut out, "solid", p.accent_bright, false)
+    json_pair(mut out, "solid_foreground", p.accent_ink, false)
+    json_pair(mut out, "selection", p.accent, false)
+    json_pair(mut out, "working", p.info, false)
+    json_pair(mut out, "blocked", p.error, false)
+    json_pair(mut out, "done", p.ok, false)
+    json_pair(mut out, "idle", p.hint, false)
+    json_pair(mut out, "unknown", p.foreground_faint, true)
+    out.push("  }")
+    out.push("}")
+    out.push("")
+    std.text.join(out, "\n")
+}
+
+priv fn render_herdr_bloodletter(p: Palette) -> str {
+    let out: Vec<str> = []
+    out.push("{")
+    out.push("  \"background\": \"${p.accent_ink}\",")
+    out.push("  \"foreground\": \"${p.fn_color}\",")
+    out.push("  \"selection\": \"${p.accent}\",")
+    out.push("  \"cursor\": \"${p.blood_glow}\",")
+    out.push("  \"ansi\": [")
+    let i = 0u64
+    for color in p.ansi {
+        if i + 1u64 < 16u64 {
+            out.push("    \"${color}\",")
+        } else {
+            out.push("    \"${color}\"")
+        }
+        i = i + 1u64
+    }
+    out.push("  ],")
+    out.push("  \"colors\": {")
+    json_pair(mut out, "background", p.accent_ink, false)
+    json_pair(mut out, "canvas", p.background, false)
+    json_pair(mut out, "chrome", p.accent_ink, false)
+    json_pair(mut out, "surface", p.background_alt, false)
+    json_pair(mut out, "popover", p.background_alt, false)
+    json_pair(mut out, "raised", p.background_soft, false)
+    json_pair(mut out, "hover", p.surface_selected, false)
+    json_pair(mut out, "selected", p.blood_deep, false)
+    json_pair(mut out, "border", p.blood_deep, false)
+    json_pair(mut out, "input", p.accent, false)
+    json_pair(mut out, "foreground", p.fn_color, false)
+    json_pair(mut out, "muted", p.foreground_dim, false)
+    json_pair(mut out, "dim", p.foreground_faint, false)
+    json_pair(mut out, "accent", p.accent, false)
+    json_pair(mut out, "accent_foreground", p.accent_ink, false)
+    json_pair(mut out, "solid", p.blood_glow, false)
+    json_pair(mut out, "solid_foreground", p.accent_ink, false)
+    json_pair(mut out, "selection", p.accent, false)
+    json_pair(mut out, "working", p.blood_glow, false)
+    json_pair(mut out, "blocked", p.accent_bright, false)
+    json_pair(mut out, "done", p.fn_color, false)
+    json_pair(mut out, "idle", p.hint, false)
+    json_pair(mut out, "unknown", p.foreground_faint, true)
+    out.push("  }")
+    out.push("}")
     out.push("")
     std.text.join(out, "\n")
 }

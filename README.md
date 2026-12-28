@@ -4,7 +4,7 @@
 
 # blood-theme
 
-> _Want to get blood on your hands? Whether you write [Blood](https://github.com/anomalyco/blood) with your bare hands or hand it off to your agents, it goes better with a matching theme. **blood-theme** brings the crimson-and-ink palette of [blood-lang.org](https://blood-lang.org) to Neovim, Ghostty, and Rex — with more targets on the way._
+> _Want to get blood on your hands? Whether you write [Blood](https://github.com/anomalyco/blood) with your bare hands or hand it off to your agents, it goes better with a matching theme. **blood-theme** brings the crimson-and-ink palette of [blood-lang.org](https://blood-lang.org) to Neovim, Ghostty, Rex, and Herdr — with more targets on the way._
 
 > [!NOTE]
 > **Unofficial.** This is a community-made colorscheme and is not affiliated with or endorsed by Anomaly the Blood project.
@@ -31,6 +31,20 @@
 ### Ghostty
 
 ![Ghostty with the blood theme](assets/screenshots/ghostty-blood.png)
+
+### Herdr
+
+Default Herdr `main` layout with the `blood` theme:
+
+![Herdr with the blood theme](assets/screenshots/herdr-blood.png)
+
+Bloodletter, the experimental Herdr layout:
+
+![Bloodletter Herdr layout](assets/screenshots/herdr-bloodletter.png)
+
+> [!WARNING]
+> **Experimental:** Herdr support and the Bloodletter layout are experimental
+> and still being tweaked. Layouts, mods and screenshots may change.
 
 ## Install
 
@@ -85,6 +99,34 @@ ghostty +list-themes --plain | grep -E '^blood$'
 
 See [`ghostty/README.md`](ghostty/README.md) for more.
 
+#### Herdr
+
+> [!WARNING]
+> **Experimental:** Herdr support and the Bloodletter layout are experimental
+> and still being tweaked.
+
+The `blood` theme works with Herdr's shipped default layout (`main`). Copy the
+theme into Herdr's config themes directory:
+
+```sh
+mkdir -p ~/.config/herdr-app/themes
+cp /path/to/blood-theme/herdr/themes/blood.json ~/.config/herdr-app/themes/
+```
+
+Then select it:
+
+```sh
+herdr-app do app.theme --name blood
+```
+
+Or set `"theme": "blood"` in `~/.config/herdr-app/settings.json`. The default
+Herdr layout (`main`) picks up the theme from there; the theme file appears in
+Settings > Look automatically.
+
+See [`herdr/README.md`](herdr/README.md) for more. For the experimental,
+louder, animated Herdr layout built on the same palette, see
+[`herdr/bloodletter/`](herdr/bloodletter/README.md).
+
 #### Rex
 
 Rex imports Ghostty themes directly, so the same
@@ -133,6 +175,7 @@ something like this:
 >
 > - add `nvim/` to Neovim's `runtimepath` and set `colorscheme blood`
 > - copy `ghostty/blood` into my Ghostty themes directory and set `theme = blood`
+> - copy `herdr/themes/blood.json` into `~/.config/herdr-app/themes/` and set Herdr's theme to `blood`
 > - import `ghostty/blood` in Rex if I use Rex
 >
 > Preserve unrelated settings and ask before editing anything ambiguous.
@@ -152,6 +195,8 @@ Generated files (edit the palette or generator instead):
 
 - `nvim/colors/blood.lua`
 - `ghostty/blood`
+- `herdr/themes/blood.json`
+- `herdr/bloodletter/themes/bloodletter.json`
 
 Useful commands:
 
@@ -174,9 +219,11 @@ See [`CHANGELOG.md`](CHANGELOG.md) for release history.
 
 ```text
 palette.blood          canonical palette
-gen.blood              theme generator (Neovim, Ghostty)
+gen.blood              theme generator (Neovim, Ghostty, Herdr)
 gen_tests.blood        drift tests
 nvim/                  generated Neovim colorscheme + README
 ghostty/               generated Ghostty theme + README
+herdr/                 generated Herdr themes + README
+herdr/bloodletter/     Bloodletter layout package, mods, art and tools
 assets/                banner and screenshots
 ```

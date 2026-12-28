@@ -1,0 +1,7 @@
+Package {
+    name: "bloodletter_art"
+    entry: "bloodletter_art.main"
+    deps: [
+        Dep { name: "image", source: .Blood }
+    ]
+}

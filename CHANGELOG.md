@@ -7,9 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
 ### Added
 
-- Manual install instructions for Neovim, Ghostty, and Rex in `README.md`.
+- Herdr themes generated in `herdr/themes/`.
+- Herdr Bloodletter layout package in `herdr/bloodletter/` with six mods,
+  generated red-duotone portraits and ink grain, and Extreme/Quiet toggle.
+- Manual install instructions for Neovim, Ghostty, Rex, and Herdr in `README.md`.
+- Herdr screenshots for the default `blood` theme and Bloodletter, with
+  experimental warnings in the READMEs.
 - AI-agent install guidance in `README.md` and `AGENTS.md`.
 - Project banner and Neovim/Ghostty screenshots in `assets/`.
 - `LICENSE` (The Unlicense) public-domain license.

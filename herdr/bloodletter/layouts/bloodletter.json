@@ -1,0 +1,242 @@
+{
+  "id": "root",
+  "title": "Bloodletter",
+  "theme": "bloodletter",
+  "preview": "layouts/bloodletter.png",
+  "type": "row",
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "size": {
+        "px": 292
+      },
+      "min": 44,
+      "max": 520,
+      "background": "chrome",
+      "resizable": false,
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "size": {
+            "px": 104
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "bloodletter-chrome"
+          }
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "divider": {
+            "width": 1,
+            "color": "border",
+            "hover": "accent",
+            "active": "accent"
+          },
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "size": {
+                "weight": 1
+              },
+              "min": 100,
+              "content": {
+                "mod": "bloodletter-spaces"
+              }
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "size": {
+                "weight": 1
+              },
+              "min": 100,
+              "content": {
+                "mod": "bloodletter-agents"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "size": {
+            "px": 64
+          },
+          "content": {
+            "mod": "bloodletter-chrome",
+            "props": {
+              "footer": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "resizable": false,
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "size": {
+            "px": 44
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "bloodletter-tabs"
+          }
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "padding": 10,
+          "gap": 10,
+          "background": "canvas",
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "background": "background",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "gap": 8,
+                  "radius": 2,
+                  "background": "background",
+                  "border": {
+                    "width": 1,
+                    "color": "border"
+                  },
+                  "focus": {
+                    "width": 2,
+                    "color": "solid"
+                  },
+                  "focus_lone": false,
+                  "veil": 0.18,
+                  "lone": true,
+                  "header": {
+                    "content": {
+                      "mod": "bloodletter-pane"
+                    },
+                    "program_background": true,
+                    "height": 32,
+                    "position": "top",
+                    "reveal": "always"
+                  }
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "hidden": true,
+              "size": {
+                "px": 340
+              },
+              "min": 280,
+              "max": 900,
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "files",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files",
+                        "props": {
+                          "bare": true
+                        }
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes",
+                        "props": {
+                          "bare": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "padding": [
+                1,
+                0
+              ]
+            },
+            {
+              "id": "jot",
+              "type": "block",
+              "content": {
+                "mod": "jot"
+              },
+              "size": {
+                "px": 420
+              },
+              "min": 260,
+              "max": 900,
+              "hidden": true
+            }
+          ]
+        },
+        {
+          "id": "status-row",
+          "type": "row",
+          "size": {
+            "px": 30
+          },
+          "resizable": false,
+          "background": "chrome",
+          "children": [
+            {
+              "id": "status",
+              "type": "block",
+              "size": {
+                "weight": 1
+              },
+              "content": {
+                "mod": "bloodletter-status"
+              }
+            },
+            {
+              "id": "usage-limits",
+              "type": "block",
+              "size": {
+                "weight": 2.2
+              },
+              "min": 130,
+              "content": {
+                "mod": "usage-limits"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "background": "canvas",
+  "terminal_padding": [
+    14,
+    12
+  ],
+  "divider": {
+    "width": 1,
+    "color": "border"
+  },
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ]
+}

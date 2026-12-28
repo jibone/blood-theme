@@ -1,0 +1,106 @@
+/// Generate Bloodletter's red-duotone agent portraits and ink grain from
+/// source art using the Blood palette (see README.md in this folder).
+namespace bloodletter_art
+
+const NAMES: [str; 7] = ["claude", "codex", "copilot", "gemini", "omp", "opencode", "pi"]
+
+priv fn clamp(v: i64, lo: i64, hi: i64) -> i64 {
+    if v < lo { lo } else if v > hi { hi } else { v }
+}
+
+// Interpolate a channel between two stops, integer arithmetic.
+priv fn lerp(a: i64, b: i64, at: i64, span: i64) -> i64 {
+    (a * (span - at) + b * at) / span
+}
+
+priv fn ramp_channel(t: i64, c0: i64, c1: i64, c2: i64, c3: i64, c4: i64) -> u8 {
+    let v = if t <= 64 {
+        lerp(c0, c1, t, 64)
+    } else if t <= 128 {
+        lerp(c1, c2, t - 64, 64)
+    } else if t <= 192 {
+        lerp(c2, c3, t - 128, 64)
+    } else {
+        lerp(c3, c4, t - 192, 63)
+    }
+    clamp(v, 0, 255).to_u8()
+}
+
+// Stops: #090909, #4b1a26, #dc1f3a, #ff4258, #ffffff.
+priv fn duotone_pixel(r: u8, g: u8, b: u8) -> (u8, u8, u8) {
+    let lum = (54 * r.to_i64() + 183 * g.to_i64() + 19 * b.to_i64()) / 256
+    let t = clamp((lum - 16) * 255 / 224, 0, 255)
+    let rr = ramp_channel(t, 9, 75, 220, 255, 255)
+    let gg = ramp_channel(t, 9, 26, 31, 66, 255)
+    let bb = ramp_channel(t, 9, 38, 58, 88, 255)
+    (rr, gg, bb)
+}
+
+priv fn portrait_bytes(name: str) -> Vec<u8> needs { std.sys.Fs } fails { std.sys.IoError, image.Error } {
+    let src = std.sys.Fs.read("../art/portraits/${name}.png")?
+    let img = image.decode(src, image.Caps.default())?
+    let pixels: Vec<u8> = Vec.with_capacity(img.pixels.len())
+    let count = img.w.to_u64() * img.h.to_u64()
+    let i = 0u64
+    while i < count {
+        let at = i * 4u64
+        let (r, g, b) = duotone_pixel(img.pixels[at], img.pixels[at + 1u64], img.pixels[at + 2u64])
+        pixels.push(r)
+        pixels.push(g)
+        pixels.push(b)
+        pixels.push(255)
+        i = i + 1u64
+    }
+    let out = image.Image { w: img.w, h: img.h, pixels: pixels }
+    image.png_encode(out)?
+}
+
+priv fn portrait(name: str) needs { std.sys.Fs } fails { std.sys.IoError, image.Error } {
+    let png = portrait_bytes(name)?
+    std.sys.Fs.write("../mods/bloodletter-agents/portraits/${name}.png", png)?
+}
+
+// A 1024 x 320 grayscale grain plate (wider than the 292 x 104 hero), deterministic across runs.
+@overflow(wrap)
+priv fn grain_bytes() -> Vec<u8> fails { image.Error } {
+    let w = 1024u32
+    let h = 320u32
+    let pixels: Vec<u8> = Vec.with_capacity(w.to_u64() * h.to_u64() * 4u64)
+    let state = 0x1357_9bdfu64
+    let i = 0u64
+    while i < w.to_u64() * h.to_u64() {
+        state = state * 1_103_515_245u64 + 12_345u64
+        let v = ((state >> 16u64) & 0xffu64).to_u8()
+        pixels.push(v)
+        pixels.push(v)
+        pixels.push(v)
+        pixels.push(255)
+        i = i + 1u64
+    }
+    let out = image.Image { w: w, h: h, pixels: pixels }
+    image.png_encode(out)?
+}
+
+priv fn grain() needs { std.sys.Fs } fails { std.sys.IoError, image.Error } {
+    let png = grain_bytes()?
+    std.sys.Fs.write("../mods/bloodletter-chrome/grain.png", png)?
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } {
+    try {
+        for name in NAMES {
+            portrait(name)?
+        }
+        grain()?
+        0
+    } catch {
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.eprintln("bloodletter_art: failed to read or write an image")
+            1
+        },
+        image.Error.Malformed | image.Error.Unsupported | image.Error.PixelLimit { .. } => {
+            std.sys.Stdio.eprintln("bloodletter_art: failed to decode or encode an image")
+            1
+        },
+    }
+}
