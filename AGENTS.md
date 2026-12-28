@@ -24,6 +24,24 @@ Self-contained: the palette lives here; no sibling `blood` checkout is needed.
   role in `palette.blood` first.
 - New target = new branch in the generator + a drift check.
 
+## Installing (for agents)
+
+When a user points you at this repo to install the theme, don't run the
+generator. The generated files are committed and ready to use.
+
+- **Neovim**: prepend `<repo>/nvim` to `runtimepath` in the user's config and
+  set `colorscheme blood`. Requires Neovim 0.10+ (the colorscheme enables
+  truecolor).
+- **Ghostty**: copy `<repo>/ghostty/blood` to `~/.config/ghostty/themes/` (or
+  `$XDG_CONFIG_HOME/ghostty/themes/`), then set `theme = blood` in the Ghostty
+  config.
+- **Rex**: `rex -C <client> do client.theme.import path="<repo>/ghostty/blood"`;
+  `rex client ls` lists clients.
+
+Inspect existing config first and preserve unrelated settings. Keep `hemo`
+undocumented in the README: it's an easter egg, so don't mention it in install
+instructions unless the user asks for it.
+
 ## Working on it
 
 - `blood run` regenerates all theme files (the package entry is `blood_theme.main`
