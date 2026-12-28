@@ -30,5 +30,7 @@ Self-contained: the palette lives here; no sibling `blood` checkout is needed.
   in `gen.blood`; `blood run gen.blood` loads only that file and fails).
 - `blood test` runs drift tests (generated output must match the generator).
 - `blood check` and `blood lint` before finishing.
-- To see a theme: Ghostty/Alacritty point at the repo file; Neovim `:colorscheme blood`
-  from `nvim/` (`nvim/README.md` has the setup).
+- To see a theme: Neovim `:colorscheme blood` from `nvim/` (`nvim/README.md` has
+  the setup); Ghostty copies `ghostty/blood` or `ghostty/hemo` into its themes
+  directory and Rex imports those same files (`ghostty/README.md`); Alacritty
+  points at the repo file.
