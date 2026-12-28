@@ -1,0 +1,14 @@
+namespace bloodletter_art
+
+test "committed portraits and grain match the Blood generator" {
+    provide { std.sys.SystemFs } {
+        for name in NAMES {
+            let expected = portrait_bytes(name)?
+            let committed = std.sys.Fs.read("../mods/bloodletter-agents/portraits/${name}.png")?
+            assert std.bytes.eq(committed, expected)
+        }
+        let expected_grain = grain_bytes()?
+        let committed_grain = std.sys.Fs.read("../mods/bloodletter-chrome/grain.png")?
+        assert std.bytes.eq(committed_grain, expected_grain)
+    }
+}
